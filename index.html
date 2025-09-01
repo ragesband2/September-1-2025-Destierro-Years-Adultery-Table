@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destierro Years Adultery Table</title>
+    <style>
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #3742fa;
+            --bg-color: #f8f9fa;
+            --text-color: #2c3e50;
+            --border-color: #ddd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        tr:hover {
+            background-color: rgba(55, 66, 250, 0.05);
+        }
+
+        .highlight-row {
+            animation: rowHighlight 3s infinite alternate;
+        }
+
+        @keyframes rowHighlight {
+            from { filter: hue-rotate(0deg) saturate(100%); }
+            to { filter: hue-rotate(360deg) saturate(150%); }
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 15px var(--primary-color);
+            transition: box-shadow 0.5s ease;
+        }
+
+        .glow-effect:hover {
+            box-shadow: 0 0 25px var(--primary-color);
+        }
+
+        .voice-btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .voice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(255,71,87,0.1), rgba(55,66,250,0.1));
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+            animation: infoFade 4s infinite alternate;
+        }
+
+        @keyframes infoFade {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+
+        .warning-icon {
+            color: var(--primary-color);
+            font-size: 24px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Destierro Years Adultery Table</h1>
+        
+        <div class="table-container">
+            <table id="adulteryTable">
+                <thead>
+                    <tr>
+                        <th>Offense Type</th>
+                        <th>Description</th>
+                        <th>Penalty Range</th>
+                        <th>Additional Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight-row glow-effect">
+                        <td><strong>Adultery (Article 333)</strong></td>
+                        <td>Sexual intercourse between married person and another individual</td>
+                        <td>2 years 4 months 1 day - 6 years imprisonment</td>
+                        <td>Only wife can file complaint; must prove sexual act occurred</td>
+                    </tr>
+                    
+                    <tr class="highlight-row glow-effect">
+                        <td><strong>Concubinage (Article 334)</strong></td>
+                        <td>Husband maintaining mistress in scandalous manner</td>
+                        <td>6 months - 4 years imprisonment + destierro (banishment)</td>
+                        <td>Must prove cohabitation or maintenance; husband only offense</td>
+                    </tr>
+                    
+                    <tr class="highlight-row glow-effect">
+                        <td><strong>Polygamy (Article 349)</strong></td>
+                        <td>Subsequent marriage while previous marriage still valid</td>
+                        <td>6 - 12 years imprisonment</td>
+                        <td>Illegal regardless of consent; considered bigamy</td>
+                    </tr>
+                    
+                    <tr class="highlight-row glow-effect">
+                        <td><strong>Bigamy</strong></td>
+                        <td>Marrying second spouse before dissolving first marriage</td>
+                        <td>6 - 12 years imprisonment</td>
+                        <td>Similar to polygamy; requires proof of two marriages</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="voice-btn" onclick="readTable()">
+            🔊 Read Table Content
+        </button>
+
+        <div class="info-box">
+            <span class="warning-icon">⚠️</span>
+            <strong>Important Note:</strong> These penalties apply under Philippine law. Actual sentencing depends on evidence and mitigating factors. Consult a lawyer for specific cases.
+        </div>
+    </div>
+
+    <script>
+        // Dynamic table effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('#adulteryTable tbody tr');
+            
+            // Apply alternating glow effect
+            setInterval(() => {
+                rows.forEach(row => {
+                    row.classList.toggle('glow-effect');
+                });
+            }, 2000);
+
+            // Add click-to-read functionality
+            document.querySelector('.voice-btn').addEventListener('click', readTable);
+        });
+
+        // Text-to-speech functionality
+        function readTable() {
+            const table = document.getElementById('adulteryTable');
+            const rows = table.rows;
+            let textToRead = '';
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].cells;
+                for (let j = 0; j < cells.length; j++) {
+                    textToRead += cells[j].textContent.trim() + '. ';
+                }
+                textToRead += '\n';
+            }
+
+            // Use Web Speech API
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(textToRead);
+                utterance.lang = 'en-US';
+                utterance.rate = 1.1;
+                utterance.pitch = 1.2;
+                
+                // Add voice selection (if available)
+                const voices = speechSynthesis.getVoices();
+                if (voices.length > 0) {
+                    utterance.voice = voices[0]; // Default to first available voice
+                }
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Speech synthesis not supported in this browser.');
+            }
+        }
+
+        // Add keyboard navigation support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Space') {
+                e.preventDefault();
+                readTable();
+            }
+        });
+    </script>
+</body>
+</html>
